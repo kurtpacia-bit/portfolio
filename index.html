@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academic Portfolio | IT Student</title>
+  <meta name="description" content="A personal academic portfolio showcasing IT student projects from first year to third year." />
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg-elevated: rgba(15, 18, 28, 0.82);
+      --panel: rgba(18, 22, 34, 0.9);
+      --panel-strong: #141a28;
+      --text: #e8eefc;
+      --muted: #96a3be;
+      --border: rgba(136, 162, 255, 0.18);
+      --accent: #19f0ff;
+      --accent-soft: rgba(25, 240, 255, 0.15);
+      --accent-2: #70ff9c;
+      --shadow: 0 18px 60px rgba(0, 0, 0, 0.4);
+      --radius: 20px;
+      --radius-sm: 14px;
+      --max-width: 1180px;
+      --font-display: "Space Mono", "IBM Plex Mono", Consolas, "Liberation Mono", "Courier New", monospace;
+      --font-body: "DM Sans", "Aptos", "Segoe UI", "Helvetica Neue", "Noto Sans", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(25, 240, 255, 0.12), transparent 32%),
+        radial-gradient(circle at top right, rgba(112, 255, 156, 0.09), transparent 28%),
+        linear-gradient(180deg, #090a0f 0%, #0a0a0f 52%, #08090d 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65), transparent 85%);
+      opacity: 0.35;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .page-shell {
+      width: min(100%, var(--max-width));
+      margin: 0 auto;
+      padding: 0 20px 72px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -44px;
+      padding: 10px 14px;
+      background: var(--accent);
+      color: #001014;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: top 0.2s ease;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      margin-top: 14px;
+      padding: 0 0 14px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(10, 10, 15, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 12px 16px;
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent-soft), rgba(112, 255, 156, 0.12));
+      border: 1px solid rgba(25, 240, 255, 0.24);
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-weight: 700;
+      flex: none;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-text span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.86rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      color: var(--muted);
+      transition: 0.2s ease;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible,
+    .nav-links a.active {
+      color: var(--text);
+      border-color: rgba(25, 240, 255, 0.28);
+      background: rgba(25, 240, 255, 0.08);
+      outline: none;
+    }
+
+    .hero {
+      padding: 46px 0 28px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      padding: 34px;
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, rgba(19, 24, 36, 0.88), rgba(12, 15, 25, 0.82)),
+        radial-gradient(circle at top left, rgba(25, 240, 255, 0.15), transparent 40%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -55% auto;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(25, 240, 255, 0.18), transparent 68%);
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      background: rgba(25, 240, 255, 0.08);
+      border: 1px solid rgba(25, 240, 255, 0.2);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero h1,
+    .section-heading,
+    .project-title,
+    .footer h2 {
+      font-family: var(--font-display);
+    }
+
+    .hero h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(2.4rem, 5vw, 4.8rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+
+    .hero h1 .accent {
+      color: var(--accent);
+      text-shadow: 0 0 24px rgba(25, 240, 255, 0.22);
+    }
+
+    .hero-subtitle {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 62ch;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .meta-pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .profile-panel {
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(20, 25, 39, 0.95), rgba(11, 13, 19, 0.88));
+      box-shadow: var(--shadow);
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+      align-content: center;
+      min-height: 100%;
+    }
+
+    .terminal-window {
+      background: #0f131e;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .terminal-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .terminal-dot:nth-child(1) {
+      background: #ff6b6b;
+    }
+
+    .terminal-dot:nth-child(2) {
+      background: #ffd166;
+    }
+
+    .terminal-dot:nth-child(3) {
+      background: #62f39a;
+    }
+
+    .terminal-content {
+      padding: 18px;
+      font-family: var(--font-display);
+      color: #d9e7ff;
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    .terminal-content .prompt {
+      color: var(--accent);
+    }
+
+    .terminal-content .dim {
+      color: #93a7cc;
+    }
+
+    .section {
+      padding: 28px 0 8px;
+    }
+
+    .section-heading-wrap {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading {
+      margin: 0;
+      font-size: clamp(1.7rem, 2.8vw, 2.6rem);
+      letter-spacing: -0.03em;
+    }
+
+    .section-note {
+      margin: 0;
+      color: var(--muted);
+      max-width: 54ch;
+      line-height: 1.6;
+      text-align: right;
+    }
+
+    .year-section {
+      margin-top: 22px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(18, 22, 34, 0.7), rgba(13, 16, 24, 0.82));
+      box-shadow: var(--shadow);
+      scroll-margin-top: 110px;
+    }
+
+    .year-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .year-header h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    .year-header span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .year-divider {
+      height: 1px;
+      margin: 18px 0 18px;
+      background: linear-gradient(90deg, rgba(25, 240, 255, 0.35), rgba(255, 255, 255, 0.06), transparent);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      position: relative;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(22, 28, 43, 0.94), rgba(14, 18, 28, 0.98));
+      border: 1px solid rgba(141, 165, 255, 0.12);
+      overflow: hidden;
+      display: grid;
+      gap: 0;
+      min-height: 100%;
+      transform: translateY(24px);
+      opacity: 0;
+      transition: transform 0.7s cubic-bezier(0.2, 0.75, 0.2, 1), opacity 0.7s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-card.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .project-card:hover,
+    .project-card:focus-within {
+      border-color: rgba(25, 240, 255, 0.28);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .project-media {
+      margin: 0;
+      position: relative;
+      aspect-ratio: 16 / 10;
+      cursor: pointer;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .project-media::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(25, 240, 255, 0.14), transparent 25%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+    }
+
+    .placeholder-box {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      color: #8f99ad;
+      background: linear-gradient(135deg, rgba(105, 110, 123, 0.28), rgba(74, 79, 92, 0.18));
+    }
+
+    .placeholder-box svg {
+      width: 54px;
+      height: 54px;
+      opacity: 0.9;
+    }
+
+    .project-cover-copy {
+      position: absolute;
+      left: 14px;
+      bottom: 12px;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(10, 12, 18, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #d5def4;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .project-body {
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .project-label {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(25, 240, 255, 0.18);
+      background: rgba(25, 240, 255, 0.08);
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .project-title {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .project-description {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.97rem;
+    }
+
+    .project-footer {
+      padding-top: 2px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      color: #bac7e4;
+      font-size: 0.9rem;
+    }
+
+    .project-footer .hint {
+      color: var(--accent-2);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .project-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .status-badge,
+    .tech-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+
+    .status-badge {
+      color: #0b1118;
+      background: var(--accent);
+      box-shadow: 0 0 0 1px rgba(25, 240, 255, 0.15);
+    }
+
+    .status-ui {
+      background: #8ad7ff;
+    }
+
+    .status-flutter {
+      background: #9fd6ff;
+    }
+
+    .status-python {
+      background: #f1d06f;
+    }
+
+    .status-capstone {
+      background: #70ff9c;
+    }
+
+    .status-cli {
+      background: #7ee6ff;
+    }
+
+    .tech-tag {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.08);
+      text-transform: none;
+      letter-spacing: 0.03em;
+      font-size: 0.72rem;
+    }
+
+    .project-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .drive-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(25, 240, 255, 0.16), rgba(112, 255, 156, 0.16));
+      border: 1px solid rgba(25, 240, 255, 0.28);
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .drive-button:hover,
+    .drive-button:focus-visible {
+      transform: translateY(-1px);
+      border-color: rgba(112, 255, 156, 0.42);
+      background: linear-gradient(135deg, rgba(25, 240, 255, 0.24), rgba(112, 255, 156, 0.22));
+      outline: none;
+    }
+
+    .note-card {
+      grid-column: 1 / -1;
+      border-radius: 22px;
+      padding: 20px 22px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(25, 240, 255, 0.22);
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .note-card strong {
+      display: block;
+      margin-bottom: 6px;
+      font-family: var(--font-display);
+      color: var(--text);
+      letter-spacing: 0.03em;
+    }
+
+    .project-card.capstone {
+      border-color: rgba(112, 255, 156, 0.4);
+      box-shadow: 0 0 0 1px rgba(112, 255, 156, 0.12), var(--shadow);
+    }
+
+    .project-card.capstone::after {
+      content: "Capstone";
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 2;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(112, 255, 156, 0.12);
+      border: 1px solid rgba(112, 255, 156, 0.35);
+      color: #a9ffd0;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .footer {
+      margin-top: 34px;
+      padding: 28px 0 0;
+    }
+
+    .footer-card {
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(17, 21, 33, 0.94), rgba(10, 12, 18, 0.98));
+      box-shadow: var(--shadow);
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer h2 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+    }
+
+    .footer p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 10px;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .contact-list span {
+      color: var(--accent);
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.8rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 10, 0.86);
+      backdrop-filter: blur(16px);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 100;
+    }
+
+    .modal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: min(100%, 920px);
+      border-radius: 24px;
+      border: 1px solid rgba(25, 240, 255, 0.18);
+      background: linear-gradient(180deg, rgba(20, 24, 38, 0.98), rgba(11, 13, 19, 0.98));
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      transform: scale(0.96);
+      transition: transform 0.25s ease;
+    }
+
+    .modal.is-open .modal-dialog {
+      transform: scale(1);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .modal-top strong {
+      font-family: var(--font-display);
+      letter-spacing: 0.03em;
+    }
+
+    .close-button {
+      border: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      width: 42px;
+      height: 42px;
+      cursor: pointer;
+      font-size: 1.25rem;
+    }
+
+    .modal-frame {
+      aspect-ratio: 16 / 9;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at center, rgba(25, 240, 255, 0.1), transparent 35%),
+        linear-gradient(135deg, rgba(109, 116, 130, 0.35), rgba(62, 68, 82, 0.25));
+      color: #b1bad0;
+      text-align: center;
+      padding: 32px;
+    }
+
+    .modal-frame svg {
+      width: 88px;
+      height: 88px;
+      margin-bottom: 14px;
+      opacity: 0.95;
+    }
+
+    .modal-frame p {
+      margin: 0;
+      color: #d2dbef;
+      line-height: 1.7;
+      max-width: 52ch;
+    }
+
+    .no-scroll {
+      overflow: hidden;
+    }
+
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page-shell {
+        padding-inline: 14px;
+      }
+
+      .nav,
+      .footer-card,
+      .section-heading-wrap,
+      .year-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav {
+        border-radius: 24px;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .hero,
+      .year-section,
+      .hero-copy,
+      .profile-panel,
+      .footer-card {
+        padding: 18px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-note {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .project-card,
+      .modal,
+      .modal-dialog,
+      .nav-links a {
+        transition: none;
+      }
+
+      .project-card {
+        transform: none;
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <nav class="nav" aria-label="Primary navigation">
+        <div class="brand">
+          <div class="brand-mark">CS</div>
+          <div class="brand-text">
+            <strong>Your Portfolio</strong>
+            <span>IT Student</span>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#hero">Home</a>
+          <a href="#year-1">1st Year</a>
+          <a href="#year-2">2nd Year</a>
+          <a href="#year-3">3rd Year</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Academic Portfolio // CS / IT</div>
+          <h1><span class="accent">Your Name</span><br />IT Student</h1>
+          <p class="hero-subtitle">
+            Short bio placeholder: I build practical software across web, mobile, and security-focused projects.
+            This portfolio organizes my academic work from 1st year through 3rd year so you can quickly scan the progression of my skills.
+          </p>
+          <div class="hero-meta" aria-label="Highlights">
+            <div class="meta-pill">CLI Systems</div>
+            <div class="meta-pill">Java UI</div>
+            <div class="meta-pill">Flutter Apps</div>
+            <div class="meta-pill">Blockchain / Web</div>
+          </div>
+        </div>
+
+        <aside class="profile-panel" aria-label="Profile summary">
+          <div class="terminal-window">
+            <div class="terminal-bar" aria-hidden="true">
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
+            </div>
+            <div class="terminal-content">
+              <div><span class="prompt">student@portfolio</span>:~$ whoami</div>
+              <div>Your Name</div>
+              <div class="dim">Course: IT Student</div>
+              <div class="dim">Focus: Academic projects, clean interfaces, and problem solving</div>
+            </div>
+          </div>
+          <p class="hero-subtitle" style="margin-bottom: 0;">
+            Click any screenshot placeholder to open the modal. The page is ready for your real images, including the SecureAuth login screen and the capstone procurement form.
+          </p>
+        </aside>
+      </section>
+
+      <section class="section" aria-labelledby="projects-heading">
+        <div class="section-heading-wrap">
+          <div>
+            <h2 class="section-heading" id="projects-heading">Projects by Year</h2>
+            <p class="section-note">Each year is grouped into its own section with a divider line. Placeholder cards include labels, tech tags, and Drive buttons where you provided links.</p>
+          </div>
+        </div>
+
+        <section class="year-section" id="year-1" aria-labelledby="year-1-title">
+          <div class="year-header">
+            <div>
+              <h3 id="year-1-title">1st Year</h3>
+              <span>Foundations in Java and early system design</span>
+            </div>
+          </div>
+          <div class="year-divider" aria-hidden="true"></div>
+          <div class="project-grid">
+            <article class="project-card reveal-card">
+              <figure class="project-media" tabindex="0" role="button" aria-label="Open screenshot placeholder for Bakery Management System" data-project="Bakery Management System">
+                <div class="placeholder-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 9h16"></path>
+                    <path d="M5 9c0-2.5 2-4 4.5-4h5C17 5 19 6.5 19 9v9H5V9Z"></path>
+                    <path d="M8 13h8"></path>
+                    <path d="M8 16h5"></path>
+                  </svg>
+                  <span class="project-cover-copy">CLI Preview</span>
+                </div>
+              </figure>
+              <div class="project-body">
+                <div class="project-meta-row">
+                  <div class="project-label">1st Year — 1st Semester</div>
+                  <div class="status-badge status-cli">CLI</div>
+                </div>
+                <h4 class="project-title">Bakery Management System</h4>
+                <p class="project-description">A Java console application for managing bakery orders, menu items, and basic stock records. It focuses on core programming logic, input handling, and structured command-line workflow.</p>
+                <div class="project-meta-row">
+                  <span class="tech-tag">Java</span>
+                  <span class="tech-tag">Console App</span>
+                  <span class="tech-tag">No UI</span>
+                </div>
+                <div class="project-actions">
+                  <span class="hint">No screenshot provided</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-card">
+              <figure class="project-media" tabindex="0" role="button" aria-label="Open screenshot placeholder for Barber Shop Booking System" data-project="Barber Shop Booking System">
+                <div class="placeholder-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 4v16"></path>
+                    <path d="M17 4v16"></path>
+                    <path d="M9 6c2 1.5 4 1.5 6 0"></path>
+                    <path d="M9 18c2-1.5 4-1.5 6 0"></path>
+                    <path d="M7 12h10"></path>
+                  </svg>
+                  <span class="project-cover-copy">Java UI Preview</span>
+                </div>
+              </figure>
+              <div class="project-body">
+                <div class="project-meta-row">
+                  <div class="project-label">1st Year — Final Term</div>
+                  <div class="status-badge status-ui">Java UI</div>
+                </div>
+                <h4 class="project-title">Barber Shop Booking System</h4>
+                <p class="project-description">A Java Swing/AWT application for booking barber appointments and managing customer schedules. It demonstrates desktop interface design, form validation, and event-driven interaction.</p>
+                <div class="project-meta-row">
+                  <span class="tech-tag">Java</span>
+                  <span class="tech-tag">Swing / AWT</span>
+                  <span class="tech-tag">Desktop UI</span>
+                </div>
+                <div class="project-actions">
+                  <span class="hint">No screenshot provided</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="year-section" id="year-2" aria-labelledby="year-2-title">
+          <div class="year-header">
+            <div>
+              <h3 id="year-2-title">2nd Year</h3>
+              <span>Flutter apps with local storage and business workflows</span>
+            </div>
+          </div>
+          <div class="year-divider" aria-hidden="true"></div>
+          <div class="project-grid">
+            <article class="project-card reveal-card">
+              <figure class="project-media" tabindex="0" role="button" aria-label="Open screenshot placeholder for MinuteMind" data-project="MinuteMind">
+                <div class="placeholder-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="7" y="3.5" width="10" height="17" rx="2"></rect>
+                    <path d="M10 7h4"></path>
+                    <path d="M10 10h4"></path>
+                    <path d="M10 13h2.5"></path>
+                  </svg>
+                  <span class="project-cover-copy">Flutter Preview</span>
+                </div>
+              </figure>
+              <div class="project-body">
+                <div class="project-meta-row">
+                  <div class="project-label">2nd Year — 1st Semester</div>
+                  <div class="status-badge status-flutter">Flutter App</div>
+                </div>
+                <h4 class="project-title">MinuteMind</h4>
+                <p class="project-description">A quiz game mobile app built with Flutter and local storage. It was designed to make learning feel interactive while practicing state management, screen transitions, and saved progress.</p>
+                <div class="project-meta-row">
+                  <span class="tech-tag">Flutter</span>
+                  <span class="tech-tag">Local Storage</span>
+                  <span class="tech-tag">Mobile App</span>
+                </div>
+                <div class="project-actions">
+                  <a class="drive-button" href="https://drive.google.com/drive/folders/1EjZHNfCFCrq3OFMkBgCVNQnc07s8MtTd?usp=sharing" target="_blank" rel="noreferrer">Google Drive</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-card">
+              <figure class="project-media" tabindex="0" role="button" aria-label="Open screenshot placeholder for FKK Enterprise" data-project="FKK Enterprise">
+                <div class="placeholder-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 8h16"></path>
+                    <path d="M6 8v11h12V8"></path>
+                    <path d="M8 12h8"></path>
+                    <path d="M8 15h5"></path>
+                    <path d="M9 5h6l1 3H8l1-3Z"></path>
+                  </svg>
+                  <span class="project-cover-copy">Flutter Business App</span>
+                </div>
+              </figure>
+              <div class="project-body">
+                <div class="project-meta-row">
+                  <div class="project-label">2nd Year — Final Term</div>
+                  <div class="status-badge status-flutter">Flutter App</div>
+                </div>
+                <h4 class="project-title">FKK Enterprise</h4>
+                <p class="project-description">An automotive parts shop system that handles inventory, POS, and sales tracking in a single workflow. The project combines local storage, mobile-friendly design, and practical business process handling.</p>
+                <div class="project-meta-row">
+                  <span class="tech-tag">Flutter</span>
+                  <span class="tech-tag">Local Storage</span>
+                  <span class="tech-tag">Inventory / POS</span>
+                </div>
+                <div class="project-actions">
+                  <a class="drive-button" href="https://drive.google.com/drive/folders/1VDchZASurWlHGkVLQgdlhl1_8khV88OK?usp=sharing" target="_blank" rel="noreferrer">Google Drive</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="year-section" id="year-3" aria-labelledby="year-3-title">
+          <div class="year-header">
+            <div>
+              <h3 id="year-3-title">3rd Year</h3>
+              <span>Security, mobile routing, and capstone-level systems</span>
+            </div>
+          </div>
+          <div class="year-divider" aria-hidden="true"></div>
+          <div class="project-grid">
+            <div class="note-card">
+              <strong>3rd Year — 1st Semester</strong>
+              No projects were completed in this semester. This note card keeps the portfolio structure consistent while leaving room for future additions.
+            </div>
+
+            <article class="project-card reveal-card">
+              <figure class="project-media" tabindex="0" role="button" aria-label="Open screenshot for SecureAuth" data-project="SecureAuth">
+                <img src="Screenshot%202026-05-27%20223313.png" alt="SecureAuth login screenshot" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                <span class="project-cover-copy">SecureAuth Login</span>
+              </figure>
+              <div class="project-body">
+                <div class="project-meta-row">
+                  <div class="project-label">3rd Year — Final Term</div>
+                  <div class="status-badge status-python">Python</div>
+                </div>
+                <h4 class="project-title">SecureAuth</h4>
+                <p class="project-description">An enterprise-grade authentication system designed for a cybersecurity subject. It highlights TLS/SSL, bcrypt hashing, and protections against CSRF, XSS, and brute-force attacks.</p>
+                <div class="project-meta-row">
+                  <span class="tech-tag">Python</span>
+                  <span class="tech-tag">Cybersecurity</span>
+                  <span class="tech-tag">Authentication</span>
+                </div>
+                <div class="project-actions">
+                  <span class="hint">Attach login screenshot later</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-card">
+              <figure class="project-media" tabindex="0" role="button" aria-label="Open screenshot placeholder for AgriRoute" data-project="AgriRoute">
+                <div class="placeholder-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 18c3-1 5-4 6-7 1 2 3 4 8 4"></path>
+                    <path d="M5 18h14"></path>
+                    <circle cx="9" cy="10" r="1.5"></circle>
+                  </svg>
+                  <span class="project-cover-copy">Mobile Route App</span>
+                </div>
+              </figure>
+              <div class="project-body">
+                <div class="project-meta-row">
+                  <div class="project-label">3rd Year — Final Term</div>
+                  <div class="status-badge status-flutter">Flutter App</div>
+                </div>
+                <h4 class="project-title">AgriRoute</h4>
+                <p class="project-description">A mobile application for agriculture route planning and resource management for farmers. It is designed to support field navigation, planning, and better day-to-day operational decisions.</p>
+                <div class="project-meta-row">
+                  <span class="tech-tag">Flutter</span>
+                  <span class="tech-tag">Mobile App</span>
+                  <span class="tech-tag">Route Planning</span>
+                </div>
+                <div class="project-actions">
+                  <span class="hint">No screenshot provided</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-card capstone">
+              <figure class="project-media" tabindex="0" role="button" aria-label="Open screenshot for E-Procurement System" data-project="E-Procurement System">
+                <img src="Screenshot%202026-05-31%20234112.png" alt="E-Procurement System procurement form screenshot" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                <span class="project-cover-copy">Capstone Form</span>
+              </figure>
+              <div class="project-body">
+                <div class="project-meta-row">
+                  <div class="project-label">3rd Year — Capstone</div>
+                  <div class="status-badge status-capstone">Capstone</div>
+                </div>
+                <h4 class="project-title">E-Procurement System</h4>
+                <p class="project-description">A blockchain-integrated bidding and procurement platform that manages procurement requests, supplier registration, budgeting, and public result visibility. This is the capstone project and is highlighted to stand out visually.
+                </p>
+                <div class="project-meta-row">
+                  <span class="tech-tag">Blockchain</span>
+                  <span class="tech-tag">Web App</span>
+                  <span class="tech-tag">Procurement</span>
+                </div>
+                <div class="project-actions">
+                  <span class="hint">Attach procurement screenshot later</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer" id="contact">
+      <div class="footer-card">
+        <div>
+          <h2>Contact Info</h2>
+          <p>Footer placeholder: replace these details with your email, GitHub, or school contact information.</p>
+        </div>
+        <div class="contact-list">
+          <div><span>Email</span>coc646096@gmail.com</div>
+          <div><span>GitHub</span>kurtpacia-bit</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal" id="image-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <strong id="modal-title">Screenshot Placeholder</strong>
+        <button class="close-button" type="button" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-frame">
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+            <path d="M7 14l3-3 3 3 4-5 2 3"></path>
+            <circle cx="9" cy="9" r="1.4"></circle>
+          </svg>
+          <p id="modal-description">This placeholder will be replaced with your screenshot later. For now it keeps the layout ready and clickable.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const revealCards = document.querySelectorAll('.reveal-card');
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    const modal = document.getElementById('image-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDescription = document.getElementById('modal-description');
+    const closeButton = document.querySelector('.close-button');
+    const projectMedia = document.querySelectorAll('.project-media');
+    let lastFocusedElement = null;
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18 });
+
+    revealCards.forEach((card) => revealObserver.observe(card));
+
+    const yearObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        navLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+        });
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0.01 });
+
+    ['year-1', 'year-2', 'year-3'].forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) yearObserver.observe(section);
+    });
+
+    function openModal(projectName) {
+      lastFocusedElement = document.activeElement;
+      modalTitle.textContent = projectName;
+      modalDescription.textContent = `${projectName} screenshot placeholder. Replace this gray preview with your real screenshot when you are ready.`;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('no-scroll');
+      closeButton.focus();
+    }
+
+    function closeModal() {
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+      } else {
+        document.body.focus();
+      }
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('no-scroll');
+    }
+
+    projectMedia.forEach((media) => {
+      const projectName = media.dataset.project || 'Project';
+      media.addEventListener('click', () => openModal(projectName));
+      media.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openModal(projectName);
+        }
+      });
+    });
+
+    closeButton.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
