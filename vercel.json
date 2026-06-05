@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "name": "portfolio",
+  "routes": [
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}
